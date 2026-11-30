@@ -6,6 +6,7 @@
 
 | 主题 | 文件 | 日期 |
 | --- | --- | --- |
+| HN / Lobsters 上的 AI 编程实践 | [research/ai-coding-hn-lobsters.md](research/ai-coding-hn-lobsters.md) | 2026-11-30 |
 | HN / Lobsters 上的 AI Agent 与 AI 应用开发 | [research/agent-ai-dev-hn-lobsters.md](research/agent-ai-dev-hn-lobsters.md) | 2026-11-30 |
 | Compound Engineering（Every） | [research/compound-engineering.md](research/compound-engineering.md) | 2026-11-30 |
 | 2026 AI Agent 框架全景（从 LangChain 往外看） | [research/ai-agent-frameworks-2026.md](research/ai-agent-frameworks-2026.md) | 2026-11-30 |
