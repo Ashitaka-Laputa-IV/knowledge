@@ -342,8 +342,10 @@ Lobsters 对 agent 产品的兴趣明显低于 HN，但有几类内容只有在�
 
 采集口径：Algolia `search` + `numericFilters=created_at_i>1780272000,points>100`，按分数分桶绕过 1000 条上限，共扫描 7,861 条 points>100 的故事，正则筛 AI 关键词后人工去噪。**200 条全部落在 2026-06-01 至 2026-11-29 之间，第 200 名裁剪线为 668 分。** 链接指向 HN 讨论页；标题为提交时的原标题（个别过长处做了截断）。
 
+**第 1–100 名**
+
 | # | 标题 | 分 | 评 | 日期 |
-| --- | --- | --- | --- | --- |
+| ---: | --- | ---: | ---: | --- |
 | 1 | [Astra can read and write weights to improve Qwen](https://news.ycombinator.com/item?id=50341174) | 2971 | 902 | 11-02 |
 | 2 | [Nvidia Reinstates Jensen Huang as CEO](https://news.ycombinator.com/item?id=50611576) | 2867 | 3836 | 11-23 |
 | 3 | [Claude Fable 5](https://news.ycombinator.com/item?id=48463808) | 2626 | 2159 | 06-09 |
@@ -445,6 +447,10 @@ Lobsters 对 agent 产品的兴趣明显低于 HN，但有几类内容只有在�
 | 99 | [Redesigning source control at Anthropic](https://news.ycombinator.com/item?id=50073633) | 900 | 1014 | 10-13 |
 | 100 | [How accurate have Ed Zitron's AI skeptic predictions been?](https://news.ycombinator.com/item?id=49526069) | 879 | 1056 | 09-01 |
 
+**第 101–200 名**
+
+| # | 标题 | 分 | 评 | 日期 |
+| ---: | --- | ---: | ---: | --- |
 | 101 | [More questions about whether researchers can trust OpenAI with unpublished math](https://news.ycombinator.com/item?id=49639408) | 868 | 817 | 09-10 |
 | 102 | [Ask HN: Can we please limit the AI news flood?](https://news.ycombinator.com/item?id=49657850) | 868 | 403 | 09-11 |
 | 103 | [Changes at Google DeepMind: Hassabis from CEO to Chair, Jeff Dean departs](https://news.ycombinator.com/item?id=49184755) | 867 | 933 | 08-05 |
@@ -604,8 +610,10 @@ Lobsters 没有 `agents` / `llms` 标签（`/t/agents.json` 直接 500），AI �
 
 **先说一个必须知道的结构性事实：120 条里 115 条带 `vibecoding`。** 2026 年 Lobsters 用户把这个词当成了全站 AI 话题桶，所以榜单里混着元讨论、政治、哲学和少量真正的工程文。下表按内容做了人工去噪，但没有按主题重排——**保持原序，才能看出社区把分数投给了什么。**
 
+**第 1–60 名**
+
 | # | 标题 | 分 | 评 | 日期 | 标签 |
-| --- | --- | --- | --- | --- | --- |
+| ---: | --- | ---: | ---: | --- | --- |
 | 1 | [It's enough - vibecoding tag crossed from useless to harmful](https://lobste.rs/s/ggpwfi) | 336 | 280 | 10-18 | meta, vibecoding |
 | 2 | [To my students](http://ozark.hendrix.edu/~yorgey/forest/00FD/index.xml) | 293 | 66 | 06-07 | education, vibecoding |
 | 3 | [Contributor Poker and Zig's AI Ban](https://kristoff.it/blog/contributor-poker-and-ai/) | 215 | 134 | 04-29 | vibecoding, zig |
@@ -667,6 +675,10 @@ Lobsters 没有 `agents` / `llms` 标签（`/t/agents.json` 直接 500），AI �
 | 59 | [I Don't Like LLMs](https://martinfowler.com/articles/2026-dont-like-llms.html) | 97 | 45 | 09-17 | rant, vibecoding |
 | 60 | [Extinction-level capitalism](https://matthewbutterick.com/extinction-level-capitalism.html) | 97 | 49 | 06-13 | law, vibecoding |
 
+**第 61–120 名**
+
+| # | 标题 | 分 | 评 | 日期 | 标签 |
+| ---: | --- | ---: | ---: | --- | --- |
 | 61 | [Quality in the Age of Slop](https://sinclairtarget.com/blog/2026/06/01/quality-in-the-age-of-slop/) | 97 | 28 | 06-02 | philosophy, vibecoding |
 | 62 | [Terence Tao on "prematurely solving a maths problem by purely AI-powered methods"](https://mathstodon.xyz/@tao/117207856734787448) | 96 | 15 | 09-06 | math, vibecoding |
 | 63 | [Cleaning up after AI rockstar developers](https://www.codingwithjesse.com/blog/rockstar-developers/) | 96 | 62 | 06-08 | vibecoding |
