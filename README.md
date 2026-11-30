@@ -7,6 +7,7 @@
 | 主题 | 文件 | 日期 |
 | --- | --- | --- |
 | Compound Engineering（Every） | [research/compound-engineering.md](research/compound-engineering.md) | 2026-11-30 |
+| 2026 AI Agent 框架全景（从 LangChain 往外看） | [research/ai-agent-frameworks-2026.md](research/ai-agent-frameworks-2026.md) | 2026-11-30 |
 
 ## 约定
 
