@@ -13,6 +13,7 @@
 | AI 应用开发 / Agent 开发岗位与求职市场（B 站·小红书·知乎·牛客） | [research/ai-app-agent-job-market-2026.md](research/ai-app-agent-job-market-2026.md) | 2026-11-30 |
 | 评论区里的 AI 应用 / Agent 求职（B 站 + 牛客 + 知乎，825 条真实发言） | [research/ai-app-agent-job-comments-2026.md](research/ai-app-agent-job-comments-2026.md) | 2026-11-30 |
 | Python 后端开发：给 FastAPI 小白的 HN 调研笔记（2024–2026） | [research/python-backend-hn-2026.md](research/python-backend-hn-2026.md) | 2026-12-01 |
+| 后端教程怎么找：HN 上的帖子清单与筛选路线（2014–2026） | [research/backend-learning-hn-2026.md](research/backend-learning-hn-2026.md) | 2026-12-01 |
 
 ## 约定
 
