@@ -7,6 +7,11 @@
 | 译文 | 原文 | 来源 | 备注 |
 | --- | --- | --- | --- |
 | [构建高效的智能体](anthropic-building-effective-agents.zh.md) | [Building effective agents](https://www.anthropic.com/research/building-effective-agents) | Anthropic | 全文；含 2026 年更新提示 |
+| [推出模型上下文协议（MCP）](anthropic-model-context-protocol.zh.md) | [Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol) | Anthropic | 全文，含 Block CTO 引语 |
+| [构建 MCP 客户端](mcp-build-client.zh.md) | [Build an MCP client](https://modelcontextprotocol.io/tutorials/building-a-client) | MCP Docs | Python 主线全文；其他语言标签页未收录 |
+| [用 Claude 3.5 Sonnet 刷新 SWE-bench Verified](anthropic-swe-bench-sonnet.zh.md) | [Raising the bar on SWE-bench Verified](https://www.anthropic.com/research/swe-bench-sonnet) | Anthropic | 全文；提示词、schema、日志保留英文 |
+| [Claude 现在可以使用工具了](anthropic-tool-use-ga.zh.md) | [Claude can now use tools](https://www.anthropic.com/news/tool-use-ga) | Anthropic | 全文，含三处客户引语 |
+| [Tool use 文档](anthropic-tool-use-docs.zh.md) | [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | Claude Docs | 全文；代码示例保留英文；原链接已重定向 |
 | [一个下午，我们让 15 个 LLM 的编码能力变强了](the-harness-problem.zh.md) | [We improved 15 LLMs at coding in one afternoon](http://blog.can.ac/2026/02/12/the-harness-problem/) | blog.can.ac | 全文；可交互图表改为静态表 |
 | [什么是 harness？](what-is-a-harness.zh.md) | [What Is a Harness?](https://earendil.com/posts/what-is-a-harness/) | earendil.com | 全文 |
 | [Harness 工程](openai-harness-engineering.zh.md) | [Harness engineering](https://openai.com/index/harness-engineering/) | OpenAI | 全文 |

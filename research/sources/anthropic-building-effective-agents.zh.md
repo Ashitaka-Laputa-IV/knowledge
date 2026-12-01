@@ -63,7 +63,7 @@
 
 ![增强型 LLM](https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png?w=1600&q=80&fm=png&fit=max)
 
-我们建议把实现重点放在两个方面：**针对你的具体用例定制这些能力**，以及**为你的 LLM 提供简单、文档完善的接口**。实现这些增强的方式有很多，其中一种是使用我们当时刚发布的 [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)（MCP）——开发者只需实现一个简单的[客户端](https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients)，就能接入不断增长的第三方工具生态。
+我们建议把实现重点放在两个方面：**针对你的具体用例定制这些能力**，以及**为你的 LLM 提供简单、文档完善的接口**。实现这些增强的方式有很多，其中一种是使用我们当时刚发布的 [Model Context Protocol](anthropic-model-context-protocol.zh.md)（MCP）——开发者只需实现一个简单的[客户端](mcp-build-client.zh.md)，就能接入不断增长的第三方工具生态。
 
 本文余下部分，我们假设每次 LLM 调用都能使用这些增强能力。
 
@@ -153,7 +153,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 
 **适用示例**（均来自我们自己的实现）：
 
-- 一个编码智能体，用来解决 [SWE-bench 任务](https://www.anthropic.com/research/swe-bench-sonnet)——需要根据任务描述修改多个文件；
+- 一个编码智能体，用来解决 [SWE-bench 任务](anthropic-swe-bench-sonnet.zh.md)——需要根据任务描述修改多个文件；
 - 我们的 [「computer use」参考实现](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo)——Claude 使用一台计算机来完成任务。
 
 ![编码智能体的高层流程](https://assets.claude.com/41f764808903bc7f18215b43f04e3ed4fc72e2ca.png?w=1600&q=80&fm=png&fit=max)
@@ -198,11 +198,11 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 - 问题空间定义明确、结构清晰；
 - 输出质量可以客观衡量。
 
-在我们自己的实现中，智能体已经可以只根据 pull request 描述，解决 [SWE-bench Verified](https://www.anthropic.com/research/swe-bench-sonnet) 基准中的真实 GitHub issue。不过，自动化测试有助于验证功能，**人类评审仍然至关重要**，以确保方案符合更广泛的系统要求。
+在我们自己的实现中，智能体已经可以只根据 pull request 描述，解决 [SWE-bench Verified](anthropic-swe-bench-sonnet.zh.md) 基准中的真实 GitHub issue。不过，自动化测试有助于验证功能，**人类评审仍然至关重要**，以确保方案符合更广泛的系统要求。
 
 ## 附录 2：为工具做提示工程
 
-无论你在构建哪种代理式系统，工具都很可能是智能体的重要组成部分。[工具](https://www.anthropic.com/news/tool-use-ga)让 Claude 能与外部服务和 API 交互——在 API 中精确描述工具的结构和定义。当 Claude 打算调用某个工具时，它会在 API 响应中包含一个[工具调用块](https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block)。**工具的定义和规范，应该获得和整体提示词同样多的提示工程投入。** 这个简短的附录介绍如何为工具做提示工程。
+无论你在构建哪种代理式系统，工具都很可能是智能体的重要组成部分。[工具](anthropic-tool-use-ga.zh.md)让 Claude 能与外部服务和 API 交互——在 API 中精确描述工具的结构和定义。当 Claude 打算调用某个工具时，它会在 API 响应中包含一个[工具调用块](anthropic-tool-use-docs.zh.md)。**工具的定义和规范，应该获得和整体提示词同样多的提示工程投入。** 这个简短的附录介绍如何为工具做提示工程。
 
 同一个动作往往有多种描述方式。例如，你可以用 diff 来描述一次文件编辑，也可以重写整个文件；结构化输出可以放在 markdown 里，也可以放在 JSON 里。在软件工程中，这类差异是表面的，可以无损互转。但对 LLM 来说，有些格式比其他格式难写得多：写 diff 需要在写出新代码之前就知道代码块头部里要改多少行；在 JSON 里写代码（相比 markdown）需要额外转义换行和引号。
 
@@ -219,7 +219,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 - **测试模型如何使用你的工具**：在我们的 [workbench](https://console.anthropic.com/workbench) 里跑大量示例输入，看模型会犯什么错，然后迭代。
 - **为工具做[防错设计](https://en.wikipedia.org/wiki/Poka-yoke)**（poka-yoke）：改参数，让错误更难发生。
 
-在构建 [SWE-bench](https://www.anthropic.com/research/swe-bench-sonnet) 智能体时，我们花在优化工具上的时间实际上比花在整体提示词上的还多。例如，我们发现当智能体离开根目录后，模型在使用相对路径的工具上会出错。修复方法是把工具改成**始终要求绝对路径**——之后模型用起来毫无问题。
+在构建 [SWE-bench](anthropic-swe-bench-sonnet.zh.md) 智能体时，我们花在优化工具上的时间实际上比花在整体提示词上的还多。例如，我们发现当智能体离开根目录后，模型在使用相对路径的工具上会出错。修复方法是把工具改成**始终要求绝对路径**——之后模型用起来毫无问题。
 
 ## 作者与致谢
 
