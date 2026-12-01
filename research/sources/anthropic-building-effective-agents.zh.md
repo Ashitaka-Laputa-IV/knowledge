@@ -51,7 +51,7 @@
 
 我们建议开发者**先从直接使用 LLM API 开始**：许多模式用几行代码就能实现。如果你确实要用框架，请确保你理解它底层的代码。对「黑盒里到底发生了什么」的错误假设，是客户最常犯的错误之一。
 
-示例实现可参见我们的 [cookbook](https://platform.claude.com/cookbook/patterns-agents-basic-workflows)。
+示例实现可参见我们的 [cookbook (中译)](anthropic-cookbook-basic-workflows.zh.md)。
 
 ## 构建模块、工作流与智能体
 

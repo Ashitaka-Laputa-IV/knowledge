@@ -12,6 +12,7 @@
 | [用 Claude 3.5 Sonnet 刷新 SWE-bench Verified](anthropic-swe-bench-sonnet.zh.md) | [Raising the bar on SWE-bench Verified](https://www.anthropic.com/research/swe-bench-sonnet) | Anthropic | 全文；提示词、schema、日志保留英文 |
 | [Claude 现在可以使用工具了](anthropic-tool-use-ga.zh.md) | [Claude can now use tools](https://www.anthropic.com/news/tool-use-ga) | Anthropic | 全文，含三处客户引语 |
 | [Tool use 文档](anthropic-tool-use-docs.zh.md) | [Tool use with Claude](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | Claude Docs | 全文；代码示例保留英文；原链接已重定向 |
+| [基础工作流](anthropic-cookbook-basic-workflows.zh.md) | [Basic workflows](https://platform.claude.com/cookbook/patterns-agents-basic-workflows) | Anthropic Cookbook | notebook 代码原样；执行输出未收录 |
 | [一个下午，我们让 15 个 LLM 的编码能力变强了](the-harness-problem.zh.md) | [We improved 15 LLMs at coding in one afternoon](http://blog.can.ac/2026/02/12/the-harness-problem/) | blog.can.ac | 全文；可交互图表改为静态表 |
 | [什么是 harness？](what-is-a-harness.zh.md) | [What Is a Harness?](https://earendil.com/posts/what-is-a-harness/) | earendil.com | 全文 |
 | [Harness 工程](openai-harness-engineering.zh.md) | [Harness engineering](https://openai.com/index/harness-engineering/) | OpenAI | 全文 |
