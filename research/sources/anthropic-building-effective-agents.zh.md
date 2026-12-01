@@ -63,7 +63,7 @@
 
 ![增强型 LLM](https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png?w=1600&q=80&fm=png&fit=max)
 
-我们建议把实现重点放在两个方面：**针对你的具体用例定制这些能力**，以及**为你的 LLM 提供简单、文档完善的接口**。实现这些增强的方式有很多，其中一种是使用我们当时刚发布的 [Model Context Protocol](anthropic-model-context-protocol.zh.md)（MCP）——开发者只需实现一个简单的[客户端](mcp-build-client.zh.md)，就能接入不断增长的第三方工具生态。
+我们建议把实现重点放在两个方面：**针对你的具体用例定制这些能力**，以及**为你的 LLM 提供简单、文档完善的接口**。实现这些增强的方式有很多，其中一种是使用我们当时刚发布的 [模型上下文协议（MCP）](anthropic-model-context-protocol.zh.md)——开发者只需实现一个简单的[客户端](mcp-build-client.zh.md)，就能接入不断增长的第三方工具生态。
 
 本文余下部分，我们假设每次 LLM 调用都能使用这些增强能力。
 
@@ -198,7 +198,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 - 问题空间定义明确、结构清晰；
 - 输出质量可以客观衡量。
 
-在我们自己的实现中，智能体已经可以只根据 pull request 描述，解决 [SWE-bench Verified](anthropic-swe-bench-sonnet.zh.md) 基准中的真实 GitHub issue。不过，自动化测试有助于验证功能，**人类评审仍然至关重要**，以确保方案符合更广泛的系统要求。
+在我们自己的实现中，智能体已经可以只根据 pull request 描述，解决 [SWE-bench Verified（验证版）](anthropic-swe-bench-sonnet.zh.md)中的真实 GitHub issue。不过，自动化测试有助于验证功能，**人类评审仍然至关重要**，以确保方案符合更广泛的系统要求。
 
 ## 附录 2：为工具做提示工程
 
