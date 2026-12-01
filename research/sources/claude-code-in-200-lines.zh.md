@@ -7,7 +7,7 @@
 > **译文日期**：2026-12-01
 > **版权**：原文及配图版权归 Mihail Eric 所有，本译文仅用于学习与研究
 
-![皇帝没有穿衣服](assets/claude-code-in-200-lines/01-emperor_no_clothes.jpeg)
+![皇帝没有穿衣服](https://www.mihaileric.com/static/emperor_no_clothes-74ca6bae4decd3746d45fec249cad830-36f83.jpeg)
 
 ---
 

@@ -7,6 +7,10 @@
 > **译文日期**：2026-12-01
 > **版权**：原文及配图版权归 Bassim Eledath 所有，本译文仅用于学习与研究
 
+> **译者说明**
+>
+> 本网络环境下无法访问原文所在主机 bassimeledath.com，因此文中的 7 张配图改为通过公开图片代理 images.weserv.nl 加载。
+
 ---
 
 AI 的编码能力，正在超过我们有效驾驭它的能力。这就是为什么把 SWE-bench 分数刷到顶，并没有同步转化为工程管理层真正在意的生产率指标。当 Anthropic 的团队能在 10 天里发布像 Cowork 这样的产品，而另一个团队用同样的模型却连一个跑不通的 POC 都推进不下去时，差别在于：一个团队已经弥合了能力与实践之间的鸿沟，另一个还没有。
@@ -17,7 +21,7 @@ AI 的编码能力，正在超过我们有效驾驭它的能力。这就是为�
 
 在和若干实践 AI 辅助编码的团队与个人聊过之后，以下是我看到的层级演进——它并不严格按顺序发生：
 
-![代理式工程的 8 个层级](assets/levels-of-agentic-engineering/01-agentic_thumbnail_notext.jpg)
+![代理式工程的 8 个层级](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fagentic_thumbnail_notext.jpg)
 
 *代理式工程的 8 个层级*
 
@@ -35,7 +39,7 @@ Cursor 这类以 AI 为核心的 IDE 改变了游戏规则：把聊天与你的�
 
 作为 2025 年的年度热词，上下文工程（context engineering）成为一门实践，是因为模型已经能可靠地遵循合理数量的指令，并且上下文给得刚刚好。嘈杂的上下文和描述不足的上下文一样糟，所以功夫都花在提升每个 token 的信息密度上。「每个 token 都得为它在提示里的位置而战」就是当时的口号。
 
-![同样的信息，更少的 token——信息密度才是关键（来源：humanlayer/12-factor-agents）](assets/levels-of-agentic-engineering/02-context-eng.png)
+![同样的信息，更少的 token——信息密度才是关键（来源：humanlayer/12-factor-agents）](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fcontext-eng.png)
 
 *同样的信息，更少的 token——信息密度才是关键（来源：humanlayer/12-factor-agents）*
 
@@ -57,7 +61,7 @@ Cursor 这类以 AI 为核心的 IDE 改变了游戏规则：把聊天与你的�
 
 它是一个「计划、委派、评估、固化」的循环。你带着足够的上下文规划任务，让 LLM 能够成功。你把它委派出去。你评估输出。然后，关键的一步，你固化所学：什么成了，什么坏了，下次该遵循什么模式。
 
-![复合循环：计划、委派、评估、固化——每一轮都让下一轮更好](assets/levels-of-agentic-engineering/03-compounding-eng.png)
+![复合循环：计划、委派、评估、固化——每一轮都让下一轮更好](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fcompounding-eng.png)
 
 *复合循环：计划、委派、评估、固化——每一轮都让下一轮更好*
 
@@ -71,7 +75,7 @@ Cursor 这类以 AI 为核心的 IDE 改变了游戏规则：把聊天与你的�
 
 关于 MCP 和技能的好材料已经不少，所以我不再复述它们是什么。但这里有几个我如何使用它们的例子：我的团队共享一个 PR 审查技能，我们所有人都迭代过（而且还在迭代），它会根据 PR 的性质有条件地启动子智能体。一个负责与数据库集成时的安全性。另一个跑复杂度分析，标出冗余或过度设计。还有一个检查提示词健康度，确保我们的提示符合团队的标准格式。它还会跑 linter 和 Ruff。
 
-![一个 PR 触发审查技能，再扇出到专门的子智能体——各自检查质量的不同维度](assets/levels-of-agentic-engineering/04-review_skill.jpg)
+![一个 PR 触发审查技能，再扇出到专门的子智能体——各自检查质量的不同维度](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Freview_skill.jpg)
 
 *一个 PR 触发审查技能，再扇出到专门的子智能体——各自检查质量的不同维度*
 
@@ -91,7 +95,7 @@ Cursor 这类以 AI 为核心的 IDE 改变了游戏规则：把聊天与你的�
 
 上下文工程是策展模型看到什么。[harness 工程](https://openai.com/index/harness-engineering/)是构建整个环境、工具和反馈回路，让智能体无需你介入就能可靠地工作。给智能体反馈回路，而不只是一个编辑器。
 
-![OpenAI 的 Codex harness——一整套接入智能体的可观测性栈，让它能查询、关联并推理自己的输出（来源：OpenAI）](assets/levels-of-agentic-engineering/05-harness-eng.png)
+![OpenAI 的 Codex harness——一整套接入智能体的可观测性栈，让它能查询、关联并推理自己的输出（来源：OpenAI）](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fharness-eng.png)
 
 *OpenAI 的 Codex harness——一整套接入智能体的可观测性栈，让它能查询、关联并推理自己的输出（来源：OpenAI）*
 
@@ -127,7 +131,7 @@ Claude Code 的创造者 Boris Cherny 今天仍然以计划模式[启动 80% 的
 
 你可以并行跑多个 Ralph 循环，但你启动的智能体越多，你越会注意到时间究竟花在哪：协调它们、安排工作顺序、检查输出、推着事情往前走。你不再写代码。你成了一个中层管理者。你需要一个编排者智能体来处理调度，好让你专注于意图，而不是后勤。
 
-![Dispatch 用 3 个模型并行启动 5 个 worker——你的会话保持精简，脏活由智能体去做](assets/levels-of-agentic-engineering/06-dispatch.png)
+![Dispatch 用 3 个模型并行启动 5 个 worker——你的会话保持精简，脏活由智能体去做](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fdispatch.png)
 
 *Dispatch 用 3 个模型并行启动 5 个 worker——你的会话保持精简，脏活由智能体去做*
 
@@ -139,7 +143,7 @@ Dispatch 在本地运行，这让它非常适合你希望贴近工作现场的�
 
 关键是，你还需要把实现者和审查者解耦。这一点我吃过太多次苦头才学会：如果同一个模型实例实现并评估自己的工作，它会有偏见。它会掩饰问题，在所有任务其实没完成时告诉你都完成了。这不是恶意，原因和你不会给自己的考卷打分一样。让另一个模型（或者用专门审查提示的另一个实例）做审查这一遍。你的信号质量会大幅提升。
 
-![别让同一个模型给自己的考卷打分——把实现者和审查者分开](assets/levels-of-agentic-engineering/07-model_separation_implement_review.jpg)
+![别让同一个模型给自己的考卷打分——把实现者和审查者分开](https://images.weserv.nl/?url=www.bassimeledath.com%2Fimages%2Fblog%2Fmodel_separation_implement_review.jpg)
 
 *别让同一个模型给自己的考卷打分——把实现者和审查者分开*
 

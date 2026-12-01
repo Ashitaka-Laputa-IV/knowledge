@@ -19,7 +19,7 @@
 
 每个 AI 智能体的核心都叫「智能体循环」。智能体循环的一个简化示意是这样的：
 
-![题为「智能体循环」的示意图，展示 AI 系统如何处理用户请求、调用工具、观察结果、更新计划并返回输出。箭头连接用户输入、模型推理、工具动作和最终回复等步骤。](assets/unrolling-codex-agent-loop/01-agent-loop.svg)
+![题为「智能体循环」的示意图，展示 AI 系统如何处理用户请求、调用工具、观察结果、更新计划并返回输出。箭头连接用户输入、模型推理、工具动作和最终回复等步骤。](https://images.ctfassets.net/kftzwdyauwt9/6eFpyKRVVEF6nNnKv7Tp1o/557f226a1f0e9c704af62a5c842a3037/oai_Unrolling_the_Codex_agent_loop_Agent_loop_desktop-light.svg?w=3840&q=90)
 
 一开始，智能体接收来自用户的*输入*，把它纳入自己为模型准备的一组文本指令，这组指令称为*提示词*（prompt）。
 
@@ -35,7 +35,7 @@
 
 从*用户输入*到*智能体回复*的这一段旅程（即图中所示）称为一次对话*轮次*（turn，在 Codex 中是一个*线程*，thread）。不过这一次*对话轮次*里可以包含**模型推理**与**工具调用**之间的多次迭代。你每次在已有对话里发一条新消息，对话历史都会被纳入新一轮的提示词，其中包含之前各轮的消息与工具调用：
 
-![题为「多轮智能体循环」的示意图，展示 AI 智能体如何迭代地接收用户输入、生成动作、查询工具、更新状态并返回结果。图中包含标注步骤、箭头，以及说明智能体推理周期的工具输出示例。](assets/unrolling-codex-agent-loop/02-multi-turn-agent-loop.svg)
+![题为「多轮智能体循环」的示意图，展示 AI 智能体如何迭代地接收用户输入、生成动作、查询工具、更新状态并返回结果。图中包含标注步骤、箭头，以及说明智能体推理周期的工具输出示例。](https://images.ctfassets.net/kftzwdyauwt9/67Y5AbWYQzVzoHA0ncwx6X/08404ec338d7c29e8bc0cc662172e4b0/oai_Unrolling_the_Codex_agent_loop_Multi-turn_agent_loop_desktop-light.svg?w=3840&q=90)
 
 这意味着，随着对话增长，用于采样模型的提示词长度也在增长。这个长度很关键，因为每个模型都有一个*上下文窗口*，即单次推理调用可用的最大 token 数。注意这个窗口同时包含输入 token *和*输出 token。可以想象，智能体在一轮里可能决定发起数百次工具调用，从而耗尽上下文窗口。正因如此，*上下文窗口管理*是智能体的众多职责之一。下面我们就深入看看 Codex 是如何运行智能体循环的。
 
@@ -188,7 +188,7 @@ Codex 构造完要发给 Responses API 的完整 JSON 负载后，就发出 HTTP
 
 当 OpenAI 的 Responses API 服务端收到请求时，它会用这些 JSON 按如下方式推导出给模型的提示词（需要说明的是，自定义实现的 Responses API 可能做出不同选择）：
 
-![快照示意图，展示 AI 智能体循环中的一步。用户请求进入模型，模型产出一个思考、一个带工具名的动作，以及一个工具输入。图中高亮了这个在工具被调用之前的中间推理步骤。](assets/unrolling-codex-agent-loop/03-snapshot-1.svg)
+![快照示意图，展示 AI 智能体循环中的一步。用户请求进入模型，模型产出一个思考、一个带工具名的动作，以及一个工具输入。图中高亮了这个在工具被调用之前的中间推理步骤。](https://images.ctfassets.net/kftzwdyauwt9/6CSnMeSFYZBLfSYRTUD7ez/13a686c9ff4ccde76e3a85df0d994c12/oai_Unrolling_the_Codex_agent_loop_Snapshot_1_desktop-light.svg?w=3840&q=90)
 
 如你所见，提示词中前三个条目的顺序由服务端决定，而不是客户端。不过在这三个条目中，只有*系统消息*的内容也由服务端控制，因为 `tools` 和 `instructions` 是由客户端决定的。它们之后紧接着的是 JSON 负载里的 `input`，共同构成完整提示词。
 
@@ -239,7 +239,7 @@ Codex [消费这个事件流](https://github.com/openai/codex/blob/2a68b74b9bf16
 
 作为后续查询的一部分，用于采样模型的提示词会变成这样：
 
-![标注为「快照 2」的示意图，展示工具调用之后的 AI 智能体。模型收到一个工具观察结果，并产生新的思考与动作。箭头连接输入、观察与输出，说明智能体如何迭代其推理循环。](assets/unrolling-codex-agent-loop/04-snapshot-2.svg)
+![标注为「快照 2」的示意图，展示工具调用之后的 AI 智能体。模型收到一个工具观察结果，并产生新的思考与动作。箭头连接输入、观察与输出，说明智能体如何迭代其推理循环。](https://images.ctfassets.net/kftzwdyauwt9/1DzRt8bt6pC273urRPUVs1/716e333051c8839cffa2f4109d94661e/oai_EngBlog_Unrolling_the_Codex_agent_loop_Snapshot_2_desktop-light.svg?w=3840&q=90)
 
 特别要注意，旧提示词是新提示词的*精确前缀*。这是有意为之，因为这样能让后续请求高效得多，使我们得以利用*提示词缓存*（下一节谈性能时会讨论）。
 
@@ -280,7 +280,7 @@ data: {"type":"response.completed","response":{...}}
 
 同样，因为我们在延续一段对话，发给 Responses API 的 `input` 长度会不断增加：
 
-![标注为「快照 3」的示意图，展示 AI 智能体循环的最后阶段。收到工具结果后，模型产生一个收尾的思考，并把最终答案返回给用户。箭头说明从工具输出到完成回复的过渡。](assets/unrolling-codex-agent-loop/05-snapshot-3.svg)
+![标注为「快照 3」的示意图，展示 AI 智能体循环的最后阶段。收到工具结果后，模型产生一个收尾的思考，并把最终答案返回给用户。箭头说明从工具输出到完成回复的过渡。](https://images.ctfassets.net/kftzwdyauwt9/29dQVXimfduA5GoUR6uWhe/eb25359d27a683352878fe78c6d3e27b/oai_EngBlog_Unrolling_the_Codex_agent_loop_Snapshot_3_desktop-light.svg?w=3840&q=90)
 
 我们来看看这个不断增长的提示词对性能意味着什么。
 

@@ -1,4 +1,4 @@
-﻿# 设计代理式循环
+# 设计代理式循环
 
 > **原文标题**：Designing agentic loops
 > **原文地址**：https://simonwillison.net/2025/Sep/30/designing-agentic-loops/

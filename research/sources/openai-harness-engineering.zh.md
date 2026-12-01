@@ -53,11 +53,11 @@
 
 例如，我们让应用可以按 git worktree 分别启动，这样 Codex 就能为每个改动启动并驱动一个实例。我们还在智能体运行时里接入了 Chrome DevTools Protocol，并创建了处理 DOM 快照、截图和导航的 skills。这使 Codex 能直接复现 bug、验证修复、推理 UI 行为。
 
-![题为「Codex 用 Chrome DevTools MCP 驱动应用来验证自己的工作」的示意图。Codex 选择一个目标，在触发某条 UI 路径前后对状态做快照，通过 Chrome DevTools 观察运行时事件，应用修复，重启，并循环重新运行验证，直到应用干净为止。](assets/openai-harness-engineering/01-codex-drives-the-app.png)
+![题为「Codex 用 Chrome DevTools MCP 驱动应用来验证自己的工作」的示意图。Codex 选择一个目标，在触发某条 UI 路径前后对状态做快照，通过 Chrome DevTools 观察运行时事件，应用修复，重启，并循环重新运行验证，直到应用干净为止。](https://images.ctfassets.net/kftzwdyauwt9/1Gu58eNlqDEuITmbqJDmq9/1e2e62f7e15fb16d2da0da5407240564/fig_1__codex_drives_the_app_.png?w=3840&q=90&fm=webp)
 
 我们对可观测性工具也做了同样的事。日志、指标和链路追踪通过一个本地可观测性栈暴露给 Codex，这个栈对任何给定的 worktree 都是临时的。Codex 在一个完全隔离的应用版本上工作——包括其日志与指标，任务完成后这些都会被拆掉。智能体可以用 LogQL 查询日志、用 PromQL 查询指标。有了这些上下文，「确保服务启动在 800ms 内完成」或「这四条关键用户旅程中没有任何 span 超过两秒」这样的提示词才变得可执行。
 
-![题为「在本地开发环境中给 Codex 完整可观测性栈」的示意图。应用把日志、指标和链路追踪发送给 Vector，Vector 再把数据分发到包含 Victoria Logs、Metrics 和 Traces 的可观测性栈，各组件分别通过 LogQL、PromQL 或 TraceQL API 查询。Codex 利用这些信号进行查询、关联和推理，然后在代码库中实现修复，重启应用，重新运行负载，测试 UI 旅程，并在反馈回路中重复。](assets/openai-harness-engineering/02-observability-stack.svg)
+![题为「在本地开发环境中给 Codex 完整可观测性栈」的示意图。应用把日志、指标和链路追踪发送给 Vector，Vector 再把数据分发到包含 Victoria Logs、Metrics 和 Traces 的可观测性栈，各组件分别通过 LogQL、PromQL 或 TraceQL API 查询。Codex 利用这些信号进行查询、关联和推理，然后在代码库中实现修复，重启应用，重新运行负载，测试 UI 旅程，并在反馈回路中重复。](https://images.ctfassets.net/kftzwdyauwt9/4Xr18TZ5G4Bh8zIgsTFIVK/f7ae689ddd8c31664e39d809b0973425/OAI_Harness_engineering_Giving_Codex_a_full_observability_stack_desktop-light__1_.svg?w=3840&q=90)
 
 我们经常看到单次 Codex 运行在单个任务上持续六小时以上（往往是在人类睡觉的时候）。
 
@@ -129,7 +129,7 @@ docs/
 
 从智能体的角度看，它在运行时无法在上下文中访问的东西等于不存在。活在 Google Docs、聊天线程或人们脑子里的知识，对系统来说都是不可访问的。仓库内、受版本控制的工件（例如代码、markdown、schema、可执行计划）才是它能看到的全部。
 
-![题为「智能体知识的边界：Codex 看不见的东西就不存在」的示意图。Codex 的知识被画成一个有边界的泡泡。泡泡之外是看不见的知识示例——Google Docs、Slack 消息和人的隐性知识。箭头表示，要让这些信息对 Codex 可见，就必须把它以 markdown 的形式编码进代码库。](assets/openai-harness-engineering/03-limits-of-agent-knowledge.png)
+![题为「智能体知识的边界：Codex 看不见的东西就不存在」的示意图。Codex 的知识被画成一个有边界的泡泡。泡泡之外是看不见的知识示例——Google Docs、Slack 消息和人的隐性知识。箭头表示，要让这些信息对 Codex 可见，就必须把它以 markdown 的形式编码进代码库。](https://images.ctfassets.net/kftzwdyauwt9/7uWHsJIC6o3uQPsnQ2Avz9/8be3e321892054bd215afb2b250a176a/OAI_Harness_engineering_The_limits_of_agent_knowledge_desktop-light.png?w=3840&q=90&fm=webp)
 
 我们学到，需要随着时间把越来越多的上下文推进仓库里。那次让团队在某个架构模式上达成一致的 Slack 讨论？如果智能体发现不了它，它就是不可读的——和一个三个月后才入职的新人不知道它是一回事。
 
@@ -147,7 +147,7 @@ docs/
 
 下图展示了这条规则：在每个业务领域内（例如 App Settings），代码只能沿一组固定的层「向前」依赖（Types → Config → Repo → Service → Runtime → UI）。横切关注点（auth、connectors、telemetry、feature flags）通过一个明确的单一接口进入：Providers。其他任何依赖方式都被禁止，并由机械手段强制执行。
 
-![题为「带有明确横切边界的领域分层架构」的示意图。业务逻辑领域内部是这些模块：Types → Config → Repo，以及 Providers → Service → Runtime → UI，底部是 App Wiring + UI。Utils 模块位于边界之外，向 Providers 提供输入。](assets/openai-harness-engineering/04-layered-domain-architecture.png)
+![题为「带有明确横切边界的领域分层架构」的示意图。业务逻辑领域内部是这些模块：Types → Config → Repo，以及 Providers → Service → Runtime → UI，底部是 App Wiring + UI。Utils 模块位于边界之外，向 Providers 提供输入。](https://images.ctfassets.net/kftzwdyauwt9/4Rlip1H3T9apPlSmWs7Wr8/7708c176bfbe11951e06ad8e2b83bf01/OAI_Harness_engineering_Layered_domain_architecture_with_explicit_cross-cutting_boundries_desktop-light.png?w=3840&q=90&fm=webp)
 
 这种架构，通常会一直推迟到你有几百名工程师时才做。有了编码智能体，它成了早期前提：正是这些约束让速度不会带来腐化和架构漂移。
 

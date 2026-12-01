@@ -59,7 +59,7 @@ DeepSeek Harness 现已在全球进入公开预览（public preview），并且�
 
 安装插件，或在「Creator mode」（创建者模式）中通过对话创建插件，以此扩展工具、技能与界面。
 
-![DeepSeek Harness 插件管理器，显示官方插件与「添加插件」操作](assets/deepseek-harness/01-feat-plugins-en.webp)
+![DeepSeek Harness 插件管理器，显示官方插件与「添加插件」操作](https://deepseek.com/harness/images/feat-plugins-en.webp)
 
 ### 完成各类任务
 
@@ -73,7 +73,7 @@ DeepSeek Harness 现已在全球进入公开预览（public preview），并且�
 
 检查执行轨迹（trace）与详细运行时信息，排查工具调用和任务执行中的问题。
 
-![DeepSeek Harness 轨迹视图，显示时间线、工具调用与执行详情](assets/deepseek-harness/02-feat-trace-en.webp)
+![DeepSeek Harness 轨迹视图，显示时间线、工具调用与执行详情](https://deepseek.com/harness/images/feat-trace-en.webp)
 
 ## 开发者体验
 

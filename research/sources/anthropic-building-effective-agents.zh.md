@@ -15,7 +15,7 @@
 > - https://www.anthropic.com/engineering/managed-agents
 > - https://platform.claude.com/docs/en/managed-agents/overview
 
-![构建高效的智能体](assets/building-effective-agents/01-5737fca1f63a2f45037da17ef48222174aa45b45.jpg)
+![构建高效的智能体](https://assets.claude.com/5737fca1f63a2f45037da17ef48222174aa45b45.jpg?w=1600&q=80&fm=jpg&fit=max)
 
 ---
 
@@ -61,7 +61,7 @@
 
 代理式系统的基本构建模块，是一个经过增强的 LLM：它具备检索、工具和记忆等能力。我们当前的模型可以主动使用这些能力——自己生成搜索查询、选择合适的工具、决定要保留哪些信息。
 
-![增强型 LLM](assets/building-effective-agents/02-bba3d0e7336751fea8440726d52709047334962d.png)
+![增强型 LLM](https://assets.claude.com/bba3d0e7336751fea8440726d52709047334962d.png?w=1600&q=80&fm=png&fit=max)
 
 我们建议把实现重点放在两个方面：**针对你的具体用例定制这些能力**，以及**为你的 LLM 提供简单、文档完善的接口**。实现这些增强的方式有很多，其中一种是使用我们当时刚发布的 [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)（MCP）——开发者只需实现一个简单的[客户端](https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients)，就能接入不断增长的第三方工具生态。
 
@@ -71,7 +71,7 @@
 
 提示链（prompt chaining）把任务拆成一串步骤，每次 LLM 调用处理上一次调用的输出。你可以在任意中间步骤加入程序化检查（下图中称为「闸门」），确保流程仍在正轨上。
 
-![提示链工作流](assets/building-effective-agents/03-430f593e41769039c477d3e4d6222dc9ad304816.png)
+![提示链工作流](https://assets.claude.com/430f593e41769039c477d3e4d6222dc9ad304816.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当任务可以被干净地拆成固定的子任务时，这个工作流最合适。它的主要目标是用延迟换取更高的准确率——让每次 LLM 调用都变成一个更简单的任务。
 
@@ -84,7 +84,7 @@
 
 路由（routing）先对输入进行分类，再把它导向专门化的后续任务。这个工作流可以实现关注点分离，并构建更专门的提示词。没有它，为某一类输入做优化可能会损害其他输入上的表现。
 
-![路由工作流](assets/building-effective-agents/04-65050af354d6cb7a930735dc3c6f6e693b9385a4.png)
+![路由工作流](https://assets.claude.com/65050af354d6cb7a930735dc3c6f6e693b9385a4.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当任务复杂、存在明显且适合分开处理的类别，并且分类可以准确完成（无论用 LLM 还是更传统的分类模型/算法）时，路由效果很好。
 
@@ -100,7 +100,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 - **分段**（sectioning）：把任务拆成相互独立的子任务，并行执行。
 - **投票**（voting）：把同一个任务跑多次，以获得多样化的输出。
 
-![并行化工作流](assets/building-effective-agents/05-1ac29508ce49cac6f58ec37dd360982dd618cbaa.png)
+![并行化工作流](https://assets.claude.com/1ac29508ce49cac6f58ec37dd360982dd618cbaa.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当拆出的子任务可以并行以提升速度，或者需要多个视角/多次尝试来提高置信度时，并行化很有效。对于需要考虑多个方面的复杂任务，让每次 LLM 调用只处理一个方面、从而集中注意力，通常表现更好。
 
@@ -117,7 +117,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 
 在编排者-工作者（orchestrator-workers）工作流中，一个中心 LLM 动态拆解任务、把子任务分派给工作者 LLM，并汇总它们的结果。
 
-![编排者-工作者工作流](assets/building-effective-agents/06-c8fc5373e187c2e37ab755fac1cf82b3bf366718.png)
+![编排者-工作者工作流](https://assets.claude.com/c8fc5373e187c2e37ab755fac1cf82b3bf366718.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当任务复杂、无法预知需要哪些子任务时，这个工作流很合适。以编码为例：要改多少个文件、每个文件改什么，往往取决于具体任务。它与并行化在结构上相似，关键区别在于**灵活性**——子任务不是预先定义的，而是由编排者根据具体输入决定。
 
@@ -130,7 +130,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 
 在评估者-优化者（evaluator-optimizer）工作流中，一次 LLM 调用生成回复，另一次调用给出评估和反馈，二者循环往复。
 
-![评估者-优化者工作流](assets/building-effective-agents/07-4b2dd710371f70a2380356de4ee3ebbf902f319c.png)
+![评估者-优化者工作流](https://assets.claude.com/4b2dd710371f70a2380356de4ee3ebbf902f319c.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当我们有明确的评估标准，且迭代改进能带来可衡量价值时，这个工作流尤其有效。判断是否适用的两个信号是：第一，当人把反馈说清楚时，LLM 的回复能被明显改进；第二，LLM 能提供这样的反馈。这类似于人类作者打磨一篇文档时所经历的反复修改过程。
 
@@ -145,7 +145,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 
 智能体能处理复杂的任务，但实现往往很直接：它们通常只是 LLM 在一个循环中根据环境反馈使用工具。因此，**清晰地设计工具集及其文档至关重要**。附录 2「为工具做提示工程」会展开讲工具开发的最佳实践。
 
-![自主智能体](assets/building-effective-agents/08-ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png)
+![自主智能体](https://assets.claude.com/ecba32d35b19d94e892c3c89c3bf59b130e25eb0.png?w=1600&q=80&fm=png&fit=max)
 
 **何时使用**：当问题开放、难以或无法预知所需步骤数、且无法硬编码固定路径时，可以使用智能体。LLM 可能会运行很多轮，你必须对它的决策有一定程度的信任。智能体的自主性使它适合在可信环境中扩展任务。
 
@@ -156,7 +156,7 @@ LLM 有时可以同时处理同一个任务的不同部分，再由程序汇总�
 - 一个编码智能体，用来解决 [SWE-bench 任务](https://www.anthropic.com/research/swe-bench-sonnet)——需要根据任务描述修改多个文件；
 - 我们的 [「computer use」参考实现](https://github.com/anthropics/anthropic-quickstarts/tree/main/computer-use-demo)——Claude 使用一台计算机来完成任务。
 
-![编码智能体的高层流程](assets/building-effective-agents/09-41f764808903bc7f18215b43f04e3ed4fc72e2ca.png)
+![编码智能体的高层流程](https://assets.claude.com/41f764808903bc7f18215b43f04e3ed4fc72e2ca.png?w=1600&q=80&fm=png&fit=max)
 
 ## 组合与定制这些模式
 

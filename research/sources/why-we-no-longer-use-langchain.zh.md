@@ -11,7 +11,7 @@
 >
 > 原始域名 `octomind.dev` 在当前抓取环境中 TLS 握手失败，无法直连。本译文依据作者 Fabian Both 个人站点上标注「原发表于 Octomind」的完整转载版（https://fabianboth.dev/blog/why-we-no-longer-use-langchain-for-building-our-ai-agents ）翻译，正文内容与原文一致。
 
-![DIY 章鱼插画](assets/why-we-no-longer-use-langchain/01-hero.webp)
+![DIY 章鱼插画](https://fabianboth.dev/blog/langchain/hero.webp)
 
 ---
 

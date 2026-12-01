@@ -67,23 +67,23 @@
 
 我们会大量谈到有向图（Directed Graphs，DG）和它的无环朋友——有向无环图（DAG）。先说一句……软件本身就是一张有向图。我们当年用流程图来表示程序，是有原因的。
 
-![软件即 DAG](assets/12-factor-agents/010-software-dag.png)
+![软件即 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/010-software-dag.png)
 
 ### 从代码到 DAG
 
 大约 20 年前，DAG 编排器开始流行。经典的有 [Airflow](https://airflow.apache.org/)、[Prefect](https://www.prefect.io/)，还有一些前辈，以及更新的（[dagster](https://dagster.io/)、[inggest](https://www.inngest.com/)、[windmill](https://www.windmill.dev/)）。它们遵循同样的图模式，额外带来可观测性、模块化、重试、管理等等好处。
 
-![DAG 编排器](assets/12-factor-agents/015-dag-orchestrators.png)
+![DAG 编排器](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/015-dag-orchestrators.png)
 
 ### 智能体的承诺
 
 我不是[第一个这么说的人](https://youtu.be/Dc99-zTMyMg?si=bcT0hIwWij2mR-40&t=73)，但我刚开始了解智能体时最大的收获是：你可以把 DAG 扔掉。不需要软件工程师去编码每一个步骤和边界情况，你只要给智能体一个目标和一组转移条件：
 
-![智能体 DAG](assets/12-factor-agents/025-agent-dag.png)
+![智能体 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/025-agent-dag.png)
 
 再让 LLM 实时决策，自己找出路径：
 
-![智能体 DAG 连线](assets/12-factor-agents/026-agent-dag-lines.png)
+![智能体 DAG 连线](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/026-agent-dag-lines.png)
 
 这里的承诺是：你写更少的软件，只把图的「边」交给 LLM，让它自己搞定节点。你能从错误中恢复，能写更少的代码，甚至可能发现 LLM 找到了你没想到的新颖解法。
 
@@ -116,7 +116,7 @@ while True:
 
 下面是一个多步的例子（原文为动画，这里为静态帧）：
 
-![智能体循环动画](assets/12-factor-agents/027-agent-loop-animation.gif)
+![智能体循环动画](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/027-agent-loop-animation.gif)
 
 ## 为什么需要 12-factor agents？
 
@@ -172,19 +172,19 @@ while True:
 
 我们会大量谈到有向图（DG）和它的无环朋友——有向无环图（DAG）。先说一句……软件本身就是一张有向图。我们当年用流程图来表示程序，是有原因的。
 
-![软件即 DAG](assets/12-factor-agents/010-software-dag.png)
+![软件即 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/010-software-dag.png)
 
 ### 20 年前
 
 大约 20 年前，DAG 编排器开始流行。经典的有 [Airflow](https://airflow.apache.org/)、[Prefect](https://www.prefect.io/)，还有一些前辈，以及更新的（[dagster](https://dagster.io/)、[inggest](https://www.inngest.com/)、[windmill](https://www.windmill.dev/)）。它们遵循同样的图模式，额外带来可观测性、模块化、重试、管理等等好处。
 
-![DAG 编排器](assets/12-factor-agents/015-dag-orchestrators.png)
+![DAG 编排器](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/015-dag-orchestrators.png)
 
 ### 10–15 年前
 
 当 ML 模型开始好用到有实际价值时，我们开始看到 DAG 里撒进了 ML 模型。你可以想象这样的步骤：「把这一列的文本摘要到一个新列」，或者「按严重程度或情绪对支持工单分类」。
 
-![带 ML 的 DAG](assets/12-factor-agents/020-dags-with-ml.png)
+![带 ML 的 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/020-dags-with-ml.png)
 
 但归根结底，它大部分仍然是原来那套确定性的软件。
 
@@ -192,11 +192,11 @@ while True:
 
 我不是[第一个这么说的人](https://youtu.be/Dc99-zTMyMg?si=bcT0hIwWij2mR-40&t=73)，但我刚开始了解智能体时最大的收获是：你可以把 DAG 扔掉。不需要软件工程师去编码每一个步骤和边界情况，你只要给智能体一个目标和一组转移条件：
 
-![智能体 DAG](assets/12-factor-agents/025-agent-dag.png)
+![智能体 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/025-agent-dag.png)
 
 再让 LLM 实时决策，自己找出路径：
 
-![智能体 DAG 连线](assets/12-factor-agents/026-agent-dag-lines.png)
+![智能体 DAG 连线](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/026-agent-dag-lines.png)
 
 这里的承诺是：你写更少的软件，只把图的「边」交给 LLM，让它自己搞定节点。你能从错误中恢复，能写更少的代码，甚至可能发现 LLM 找到了你没想到的新颖解法。
 
@@ -227,11 +227,11 @@ while True:
 
 下面是一个多步的例子（原文为动画，这里为静态帧）：
 
-![智能体循环动画](assets/12-factor-agents/027-agent-loop-animation.gif)
+![智能体循环动画](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/027-agent-loop-animation.gif)
 
 最终「物化」出来的 DAG 大概长这样：
 
-![智能体循环物化后的 DAG](assets/12-factor-agents/027-agent-loop-dag.png)
+![智能体循环物化后的 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/027-agent-loop-dag.png)
 
 ### 这种「循环到解决为止」模式的问题
 
@@ -250,13 +250,13 @@ while True:
 
 **2025-06-09 更新**——我很喜欢 [@swyx](https://x.com/swyx/status/1932125643384455237) 的这个说法：
 
-[![swyx 的推文截图](assets/12-factor-agents/06-swyx-context-window.png)](https://x.com/swyx/status/1932125643384455237)
+[![swyx 的推文截图](https://github.com/user-attachments/assets/c7d94042-e4b9-4b87-87fd-55c7ff94bb3b)](https://x.com/swyx/status/1932125643384455237)
 
 ### 真正有效的做法：微智能体
 
 我**确实**在真实世界里经常看到一种做法：把智能体模式拿过来，撒进一个更宏观、更确定性的 DAG 里。
 
-![微智能体 DAG](assets/12-factor-agents/028-micro-agent-dag.png)
+![微智能体 DAG](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/028-micro-agent-dag.png)
 
 你可能会问：「那这种情况下为什么还要用智能体？」——我们很快会讲到，但基本原因是：让语言模型去管理范围清晰的一组任务，很容易把真人反馈纳入进来，把反馈翻译成工作流步骤，同时不会打转成上下文错误的死循环。（[因子 1](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-01-natural-language-to-tool-calls.md)、[因子 3](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md)、[因子 7](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md)）
 
@@ -266,7 +266,7 @@ while True:
 
 下面这个例子展示了确定性代码如何运行一个微智能体，专门负责部署中的人在环中（human-in-the-loop）步骤。
 
-![deploybot 概览](assets/12-factor-agents/029-deploybot-high-level.png)
+![deploybot 概览](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/029-deploybot-high-level.png)
 
 - **人类**把 PR 合并到 GitHub 主分支
 - **确定性代码**部署到预发环境（staging）
@@ -289,7 +289,7 @@ while True:
 
 这个例子基于一个[我们真正上线、用来管理 Humanlayer 部署的开源智能体](https://github.com/got-agents/agents/tree/main/deploybot-ts)。下面是我上周和它的一次真实对话：
 
-![deploybot 真实对话](assets/12-factor-agents/035-deploybot-conversation.png)
+![deploybot 真实对话](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/035-deploybot-conversation.png)
 
 我们并没有给这个智能体一大堆工具或任务。LLM 的主要价值在于解析人类的自然语言反馈，并提出更新后的行动方案。我们尽可能把任务和上下文隔离开，让 LLM 聚焦在一个 5–10 步的小工作流里。
 
@@ -302,7 +302,7 @@ while True:
 - **累积的上下文**——存储已经发生的步骤及其结果。（[因子 3](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-03-own-your-context-window.md)）
 - **for 循环**——直到 LLM 发出某种「终止」工具调用（或纯文本响应）为止，把 switch 语句的结果加入上下文窗口，再让 LLM 选择下一步。（[因子 8](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-08-own-your-control-flow.md)）
 
-![四个组件](assets/12-factor-agents/040-4-components.png)
+![四个组件](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/040-4-components.png)
 
 在「deploybot」这个例子里，自己掌控控制流和上下文累积带来了几点好处：
 
@@ -320,7 +320,7 @@ while True:
 
 智能体构建中最常见的模式之一，是把自然语言转换成结构化的工具调用。这是个强大的模式，能让你构建出可以对任务进行推理并执行的智能体。
 
-![从自然语言到工具调用](assets/12-factor-agents/110-natural-language-tool-calls.png)
+![从自然语言到工具调用](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/110-natural-language-tool-calls.png)
 
 当这个模式被原子化地应用时，它就是把这样一句话：
 
@@ -379,11 +379,11 @@ else:  # the model didn't call a tool we know about
 
 不要把 prompt engineering 外包给框架。
 
-![自己掌控你的提示](assets/12-factor-agents/120-own-your-prompts.png)
+![自己掌控你的提示](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/120-own-your-prompts.png)
 
 顺便说一句，[这远不是什么新鲜建议](https://hamel.dev/blog/posts/prompt/)：
 
-![关于 prompt engineering 的推文截图](assets/12-factor-agents/02-prompt-engineering-tweet.png)
+![关于 prompt engineering 的推文截图](https://github.com/user-attachments/assets/575bab37-0f96-49fb-9ce3-9a883cdd420b)
 
 有些框架提供这种「黑盒」式做法：
 
@@ -479,7 +479,7 @@ function DetermineNextStep(thread: string) -> DoneForNow | ListGitTags | DeployB
 - 任何来自相关但独立的会话/历史的过去消息或事件（记忆）
 - 关于要输出什么结构化数据的指令
 
-![上下文的构成](assets/12-factor-agents/130-own-your-context-building.png)
+![上下文的构成](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/130-own-your-context-building.png)
 
 ### 关于上下文工程
 
@@ -701,13 +701,13 @@ XML 风格格式只是一个例子——重点是你可以构建对自己的应�
 
 例子——信息密度：同一条消息，更少的 token：
 
-![信息密度对比](assets/12-factor-agents/05-information-density.png)
+![信息密度对比](https://github.com/user-attachments/assets/5cf041c6-72da-4943-be8a-99c73162b12a)
 
 ### 别光听我说
 
 12-factor agents 发布大约两个月后，context engineering 开始成为一个相当流行的说法。
 
-[![Karpathy 的推文](assets/12-factor-agents/03-karpathy-context-engineering.png)](https://x.com/karpathy/status/1937902205765607626) [![tobi 的推文](assets/12-factor-agents/04-tobi-context-engineering.png)](https://x.com/tobi/status/1935533422589399127)
+[![Karpathy 的推文](https://github.com/user-attachments/assets/97e6e667-c35f-4855-8233-af40f05d6bce)](https://x.com/karpathy/status/1937902205765607626) [![tobi 的推文](https://github.com/user-attachments/assets/7e6f5738-0d38-4910-82d1-7f5785b82b99)](https://x.com/tobi/status/1935533422589399127)
 
 另外 [@lenadroid](https://x.com/lenadroid) 在 2025 年 7 月做了一份相当不错的 [Context Engineering Cheat Sheet](https://x.com/lenadroid/status/1943685060785524824)。
 
@@ -717,7 +717,7 @@ XML 风格格式只是一个例子——重点是你可以构建对自己的应�
 
 工具不需要很复杂。本质上，它们就是 LLM 输出的、用来触发确定性代码的结构化输出。
 
-![工具不过是结构化输出](assets/12-factor-agents/140-tools-are-just-structured-outputs.png)
+![工具不过是结构化输出](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/140-tools-are-just-structured-outputs.png)
 
 举例来说，假设你有两个工具：`CreateIssue` 和 `SearchIssues`。让 LLM「从几个工具里选一个用」，本质上就是让它输出我们可以解析成代表这些工具的对象。
 
@@ -776,7 +776,7 @@ else: #... the model didn't call a tool we know about
 
 如果可能，简化——尽可能统一它们。
 
-![统一状态](assets/12-factor-agents/150-unify-state.png)
+![统一状态](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/150-unify-state.png)
 
 现实中，你可以把应用设计成能从上下文窗口推断出全部执行状态。很多情况下，执行状态（当前步骤、等待状态等）就是关于「到目前为止发生了什么」的元数据。
 
@@ -796,7 +796,7 @@ else: #... the model didn't call a tool we know about
 
 智能体就是程序，我们对如何启动、查询、恢复和停止它们是有期待的。
 
-![暂停-恢复动画](assets/12-factor-agents/160-pause-resume-with-simple-apis.png)
+![暂停-恢复动画](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/160-pause-resume-with-simple-apis.png)
 
 用户、应用、流水线和其他智能体应该能通过简单的 API 轻松启动一个智能体。
 
@@ -812,7 +812,7 @@ else: #... the model didn't call a tool we know about
 
 默认情况下，LLM API 依赖一个高风险的基本 token 选择：我们返回的是纯文本内容，还是结构化数据？
 
-![用工具联系人类](assets/12-factor-agents/170-contact-humans-with-tools.png)
+![用工具联系人类](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/170-contact-humans-with-tools.png)
 
 你把很大的权重压在了第一个 token 的选择上。在「东京的天气」这个例子里，这个 token 是
 
@@ -929,7 +929,7 @@ def webhook(req: Request):
 
 [更多关于外循环智能体的内容在这里](https://theouterloop.substack.com/p/openais-realtime-api-is-a-step-towards)
 
-![外循环智能体](assets/12-factor-agents/175-outer-loop-agents.png)
+![外循环智能体](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/175-outer-loop-agents.png)
 
 和[因子 11——从任何地方触发，到用户所在之处去找他们](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-11-trigger-from-anywhere.md)配合得很好。
 
@@ -937,7 +937,7 @@ def webhook(req: Request):
 
 如果你自己掌控控制流，你能做很多好玩的事。
 
-![控制流](assets/12-factor-agents/180-control-flow.png)
+![控制流](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/180-control-flow.png)
 
 为你的具体用例构建自己的控制结构。特别是，某些类型的工具调用可能是跳出循环、等待人类或某个长时间任务（比如训练流水线）响应的理由。你可能还想加入这些自定义实现：
 
@@ -1070,7 +1070,7 @@ while True:
 
 碰到某个连续错误阈值，也许正是[升级给人类](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md)的好时机——无论是通过模型决策，还是通过确定性地接管控制流。
 
-![错误处理](assets/12-factor-agents/190-factor-9-errors-static.png)
+![错误处理](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/190-factor-9-errors-static.png)
 
 好处：
 
@@ -1087,7 +1087,7 @@ while True:
 
 与其构建试图做所有事情的单体智能体，不如构建把一件事做好的小智能体。智能体只是一个更大的、主要由确定性代码构成的系统里的一块积木。
 
-![小而专注的智能体](assets/12-factor-agents/1a0-small-focused-agents.png)
+![小而专注的智能体](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/1a0-small-focused-agents.png)
 
 这里的关键洞察关乎 LLM 的局限：任务越大越复杂，需要的步骤就越多，上下文窗口也就越长。随着上下文增长，LLM 更容易迷路或失焦。把智能体限制在特定领域、3–10 步、最多 20 步左右，我们就能让上下文窗口保持可控，让 LLM 表现保持高位。
 
@@ -1107,7 +1107,7 @@ while True:
 
 一句话：需要。随着智能体和 LLM 变强，它们**可能**自然会扩展到能处理更长的上下文窗口。这意味着能处理一个更大 DAG 中的更多部分。这种小而专注的做法能确保你**今天**就能拿到结果，同时让你做好准备，等 LLM 的上下文窗口变得更可靠时，再慢慢扩大智能体的范围。（如果你以前重构过大型确定性代码库，现在大概在点头。）
 
-![智能体范围增长](assets/12-factor-agents/1a5-agent-scope-grow.gif)
+![智能体范围增长](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/1a5-agent-scope-grow.gif)
 
 有意地控制智能体的大小/范围，只以能维持质量的方式扩张，这才是关键。正如[打造 NotebookLM 的团队所说](https://open.substack.com/pub/swyx/p/notebooklm?selection=08e1187c-cfee-4c63-93c9-71216640a5f8&utm_campaign=post-share-selection&utm_medium=web)：
 
@@ -1119,7 +1119,7 @@ while True:
 
 如果你在等 [humanlayer](https://humanlayer.dev) 的推销，你等到了。如果你已经做了[因子 6——用简单的 API 启动/暂停/恢复](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-06-launch-pause-resume.md)和[因子 7——用工具调用联系人类](https://github.com/humanlayer/12-factor-agents/blob/main/content/factor-07-contact-humans-with-tools.md)，你就准备好纳入这个因子了。
 
-![从任何地方触发](assets/12-factor-agents/1b0-trigger-from-anywhere.png)
+![从任何地方触发](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/1b0-trigger-from-anywhere.png)
 
 让用户能从 Slack、邮件、短信或任何他们想要的渠道触发智能体。让智能体也能通过同样的渠道回应。
 
@@ -1133,9 +1133,9 @@ while True:
 
 好吧，到这里我们已经写了 1000 多行 markdown 了。这一条主要就是图个乐。
 
-![无状态归约器](assets/12-factor-agents/1c0-stateless-reducer.png)
+![无状态归约器](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/1c0-stateless-reducer.png)
 
-![智能体即 foldl](assets/12-factor-agents/1c5-agent-foldl.png)
+![智能体即 foldl](https://raw.githubusercontent.com/humanlayer/12-factor-agents/main/img/1c5-agent-foldl.png)
 
 ## 附录：因子 13——预取你可能需要的所有上下文
 
@@ -1332,4 +1332,4 @@ while True:
 *1. 原文 README 把 12 个因子清单完整列了三次；本译文保留「短版」与详细章节两部分，第三次重复的清单不再复述，内容无删减。*
 *2. 原文中部分动画（GIF）已随原文件下载并在正文中直接展示，例如智能体循环、智能体范围增长；另有状态统一、暂停恢复、错误处理等动画改为对应的静态演示图（`150-unify-state.png`、`160-pause-resume-with-simple-apis.png`、`190-factor-9-errors-static.png`），其原始动画链接仍可在正文对应位置找到。*
 *3. 「视觉导航（Visual Nav）」是一张 12 宫格图片导航，属于页面导航元素，未翻译。*
-*4. 因子 3 引用的 Karpathy、tobi、swyx 三条推文截图，以及因子 2 的 prompt engineering 推文截图、信息密度对比图，均已下载到本地；原文中链接的 X 推文本身仍保留原 URL。*
+*4. 因子 3 引用的 Karpathy、tobi、swyx 三条推文截图，以及因子 2 的 prompt engineering 推文截图、信息密度对比图，均改为引用原文图片地址（不存入本仓库）；原文中链接的 X 推文本身仍保留原 URL。*

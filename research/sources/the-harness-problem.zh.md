@@ -131,7 +131,7 @@ Anthropic 的说法是「OpenCode 逆向工程了一个私有 API」，表面上
 
 不只是 Anthropic。写这篇文章期间，Google 把我的账号从 Gemini 上彻底封了：
 
-![Google 停用了我的 Gemini 账号](assets/the-harness-problem/01-gemini-ban.png)
+![Google 停用了我的 Gemini 账号](https://stencil.so/blog/the-harness-problem/gemini-ban.png)
 
 不是限速。不是警告。是**停用**。原因只是跑了个基准测试——就是那个显示 Gemini 3 Flash 用一种新技术达到 78.3%、比他们自己的最佳尝试高出 5.0 个百分点的基准测试。我甚至不知道是因为什么。
 

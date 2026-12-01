@@ -28,7 +28,7 @@
 
 提到 harness，我首先想到的是中学时爬上学校攀岩墙之前穿上的那套绑带。我至多算个平庸的攀岩者。
 
-![Royal Robbins 在 El Capitan 上，他的 harness 上挂满了攀登所需的装备。](assets/what-is-a-harness/01-royal-robbins-el-capitan-climbing-05.png)
+![Royal Robbins 在 El Capitan 上，他的 harness 上挂满了攀登所需的装备。](https://earendil.com/static/posts/what-is-a-harness/royal-robbins-el-capitan-climbing-05.png)
 
 Royal Robbins 在 El Capitan 上，他的 harness 上挂满了攀登所需的装备。摄影：[Tom Frost](https://www.frostworksclimbing.com/cool_aid.htm)。
 

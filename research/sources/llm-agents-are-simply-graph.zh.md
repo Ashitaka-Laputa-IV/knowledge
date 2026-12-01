@@ -105,7 +105,7 @@ LLM（大语言模型）智能体基本上就是一个聪明的助手（像 Chat
 
 关于智能体，有一个被框架们搞复杂了的、颠覆认知的真相：
 
-![智能体不过就是简单的图](assets/llm-agents-are-simply-graph/01-agents-are-simple-graphs.png)
+![智能体不过就是简单的图](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/iyplwljmebkq7sv2955j.png)
 
 就这样！每个智能体都只是一张图，包含：
 
@@ -137,7 +137,7 @@ LLM（大语言模型）智能体基本上就是一个聪明的助手（像 Chat
 
 下面是我们的研究智能体的简图：
 
-![研究智能体示意图](assets/llm-agents-are-simply-graph/02-research-agent-diagram.png)
+![研究智能体示意图](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/pwg7n4as23bjnxxwxr7e.png)
 
 图中：
 
@@ -525,7 +525,7 @@ The capital of France is Paris, which is also known as the City of Light.
 
 ### 整个过程可视化：
 
-![整个过程可视化](assets/llm-agents-are-simply-graph/03-whole-process.png)
+![整个过程可视化](https://dev-to-uploads.s3.amazonaws.com/uploads/articles/k3vml4marn4c0rohcwpy.png)
 
 ## 结语：理解智能体的秘诀
 
