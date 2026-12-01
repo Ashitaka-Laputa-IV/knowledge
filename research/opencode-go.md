@@ -11,6 +11,7 @@
 - **额度规则**：5 小时窗口 = 月度额度的 20%，每周 = 50%（周一 00:00 UTC 重置），月度随付费周期重置；换模型不重置。
 - **模型池 35 个**（29 个文本 + 3 个 decision + 3 个 embedding），价格从 $0.07/M 到 $4/M 输入不等；同样的 $10，GLM-5.3 给 $200 额度，Kimi K3 / Grok / GPT / Claude 只给 $15，**选型比省 token 更能决定成本**。
 - **两个坑**：DeepSeek 两个模型在工作日 UTC 01–04、06–10 点价格 ×2（约北京时间 09–12、14–18 点）；DeepSeek、LongCat 在中国访问需要在隐私设置里把 Regions 打开 Global。
+- **用官方 SDK 直连**：Anthropic SDK 的 `base_url` 写 `https://opencode.ai/inference/go/anthropic`（**不带 `/v1`**），认证用 `auth_token`（Bearer），并加 `x-opencode-session` 头；模型名用 Go 的 ID，不带 `opencode-go/` 前缀。详见 3.1。
 
 ---
 
@@ -108,6 +109,93 @@ curl https://opencode.ai/inference/go/openai/v1/chat/completions \
 - Go 要求每个请求带稳定的会话头 `x-opencode-session: ses_...`（用于路由和 prompt cache）。`/v1/models`、decision、embedding 不需要这个头。Claude Code、Codex、Hermes、Pi 等有原生会话头，会被识别。
 - 免费模型只能在 OpenCode 内部用，其他 harness 即使带 key 也会拿到 `403`。
 - 非 OpenCode 客户端被要求：发送典型的 coding agent 流量、用自有 User-Agent（不要用通用 SDK 名）、带稳定 session id。
+
+### 3.1 Anthropic Python SDK（`client.messages.create`）
+
+把官方文档里的示例改到 Go 上，只有四处要动：`base_url`、认证方式、session 头、模型 ID。
+
+```python
+import os
+import uuid
+from anthropic import Anthropic
+
+SESSION_ID = f"ses_{uuid.uuid4().hex}"  # 一个对话一个，整段复用
+
+client = Anthropic(
+    base_url="https://opencode.ai/inference/go/anthropic",
+    auth_token=os.environ["OPENCODE_API_KEY"],   # -> Authorization: Bearer
+    default_headers={"x-opencode-session": SESSION_ID},
+)
+
+message = client.messages.create(
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Hello, Claude"}],
+    model="claude-haiku-5-5",
+)
+
+for block in message.content:
+    if block.type == "text":
+        print(block.text)
+```
+
+四个改动点逐一说明：
+
+| 改动 | 为什么 |
+| --- | --- |
+| `base_url="https://opencode.ai/inference/go/anthropic"` | SDK 会自动在末尾拼 `/v1/messages`。**写到 `/anthropic` 就停**，写成 `/anthropic/v1` 会变成 `/v1/v1/messages` 而 404。模型列表里给的 `.../anthropic/v1` 是给 AI SDK 用的（那个 SDK 只拼 `/messages`），不能直接塞给 Python SDK。 |
+| `auth_token=` 而不是 `api_key=` | Console 的 key 是 **Bearer token**（`Authorization: Bearer oc_sk_...`）。Python SDK 的 `api_key` 会走 `x-api-key`，`auth_token` 才走 Bearer，等价于 Claude Code 里的 `ANTHROPIC_AUTH_TOKEN`。官方也明确要求用 AUTH_TOKEN 而不是 API_KEY。 |
+| `default_headers={"x-opencode-session": ...}` | **Go 强制要求**的会话头，用于路由和 prompt cache。一个对话一个 ID、全程复用；`/v1/models`、decision、embedding 不需要。也可以用单次请求的 `extra_headers=`。 |
+| `model="claude-haiku-5-5"` | 用 Go 的模型 ID，**不带 `opencode-go/` 前缀**——那个前缀只写给 OpenCode 的配置文件用。而且 `claude-opus-5-5` 不在 Go 池里（Go 只有 `claude-haiku-5-5`）；要 Opus / Sonnet 得走按量付费的 `https://opencode.ai/inference/anthropic`，不经过 `/go`。 |
+
+省掉显式参数的写法（SDK 原生读这几个环境变量）：
+
+```bash
+export ANTHROPIC_BASE_URL="https://opencode.ai/inference/go/anthropic"
+export ANTHROPIC_AUTH_TOKEN="oc_sk_..."
+```
+
+注意 `ANTHROPIC_BASE_URL` 同样不要带 `/v1`。如果环境里同时有 `ANTHROPIC_API_KEY`，SDK 会同时发两种头，可能触发 401，清掉旧的即可。
+
+几点补充：
+
+- 同一个 `base_url` 可以调**任何** Go 文本模型，不限于 Claude 系：`model="glm-5.3"`、`model="deepseek-v4.1-flash"` 都行，网关负责把 Anthropic Messages 翻译成目标模型的协议。
+- 流式 `client.messages.stream(...)` 一样可用；最后一条 `message_delta` 里带用量。
+- 响应 `usage` 里带 `opencode.allowance`，是这次请求扣掉的额度（美元），可以直接打印出来对账：
+
+```python
+print(message.usage)
+```
+
+- 自己封装的客户端记得把 User-Agent 换成有辨识度的名字，并保持 `x-opencode-session` 稳定；官方把它当作「不是滥用流量」的信号。
+- 免费模型（Beam Free / Iceman Contributor Free）**只在 OpenCode 内部可用**，用这套 SDK 调会直接拿到 `403`。
+
+纯 `curl` 版本（等价，便于排错）：
+
+```bash
+curl https://opencode.ai/inference/go/anthropic/v1/messages \
+  -H "Authorization: Bearer $OPENCODE_API_KEY" \
+  -H "anthropic-version: 2023-06-01" \
+  -H "x-opencode-session: ses_your-session" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"claude-haiku-5-5","max_tokens":1024,
+       "messages":[{"role":"user","content":"Hello, Claude"}]}'
+```
+
+### 3.2 OpenAI Python SDK
+
+同一个 key，换 base URL 和 scheme：
+
+```python
+from openai import OpenAI
+
+client = OpenAI(
+    base_url="https://opencode.ai/inference/go/openai/v1",
+    api_key=os.environ["OPENCODE_API_KEY"],
+    default_headers={"x-opencode-session": SESSION_ID},
+)
+```
+
+`/openai/v1` 要带上（OpenAI SDK 只拼 `/chat/completions`）。Go 的多数模型原生说 Chat Completions，这一路最省事；DeepSeek 系还支持 `reasoning_effort`（`low` / `high` / `max`），推理内容放在 `reasoning_content` 字段。
 
 ## 4. 模型与定价
 
