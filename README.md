@@ -16,6 +16,7 @@
 | Anthropic / OpenAI / LangChain 官方博客时间脉络（2022-11 → 2026-12） | [research/anthropic-openai-langchain-timeline.md](research/anthropic-openai-langchain-timeline.md) | 2026-12-01 |
 | 后端教程怎么找：HN 上的帖子清单与筛选路线（2014–2026） | [research/backend-learning-hn-2026.md](research/backend-learning-hn-2026.md) | 2026-12-01 |
 | OpenCode Go：套餐、Base URL、模型定价与额度 | [research/opencode-go.md](research/opencode-go.md) | 2026-12-01 |
+| Rich 的颜色输出能力（rich 15.0.0） | [research/rich-color-output.md](research/rich-color-output.md) | 2026-12-01 |
 
 ## 约定
 
