@@ -17,3 +17,4 @@
 - 每篇调研独立成文，放在 `research/`
 - 开头给 TL;DR，结尾给参考链接和访问日期
 - 区分「一手资料」「厂商自述」和「个人判断」
+- 外部文章的本地化译文放在 `research/sources/`，规范见 [TRANSLATION-GUIDE.md](research/sources/TRANSLATION-GUIDE.md)

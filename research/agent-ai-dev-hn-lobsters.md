@@ -53,26 +53,26 @@
 
 ### 1.1 从「选框架」到「造 harness」
 
-2024 年底的定调文是 Anthropic 的 [Building Effective "Agents"](https://www.anthropic.com/research/building-effective-agents)（763 分）：workflow 与 agent 的区分、「先用最简单的方案」，几乎成了后来所有框架文档的思想源头。紧接着是 [12-factor Agents](https://github.com/humanlayer/12-factor-agents)（475 分），把「own your prompts / own your context window / small focused agents / human-in-the-loop」写成清单。
+2024 年底的定调文是 Anthropic 的 [Building Effective "Agents"（中译）](sources/anthropic-building-effective-agents.zh.md)（763 分）：workflow 与 agent 的区分、「先用最简单的方案」，几乎成了后来所有框架文档的思想源头。紧接着是 [12-factor Agents（中译）](sources/12-factor-agents.zh.md)（475 分），把「own your prompts / own your context window / small focused agents / human-in-the-loop」写成清单。
 
-2025 年的主线是「框架到底该有多重」。反方最强的一枪是 [Why we no longer use LangChain](https://www.octomind.dev/blog/why-we-no-longer-use-langchain-for-building-our-ai-agents)（480 分，297 条评论）：抽象泄漏、调试困难，最后退回直写 SDK。同一年 [The unreasonable effectiveness of an LLM agent loop with tool use](https://sketch.dev/blog/agent-loop)（447 分，320 条评论）用实录证明一个朴素的 tool-use while 循环就能覆盖大部分需求。
+2025 年的主线是「框架到底该有多重」。反方最强的一枪是 [Why we no longer use LangChain（中译）](sources/why-we-no-longer-use-langchain.zh.md)（480 分，297 条评论）：抽象泄漏、调试困难，最后退回直写 SDK。同一年 [The unreasonable effectiveness of an LLM agent loop with tool use（中译）](sources/llm-agent-loop-tool-use.zh.md)（447 分，320 条评论）用实录证明一个朴素的 tool-use while 循环就能覆盖大部分需求。
 
 2026 年，争论升级成了「harness」。三个标志性事件：
 
-1. [Improving 15 LLMs at Coding in One Afternoon. Only the Harness Changed](http://blog.can.ac/2026/02/12/the-harness-problem/)（832 分）——**这是整份材料里最值得先读的一篇**。它把「模型能力」和「harness 质量」这两个长期混在一起的变量拆开了：同一批模型，只改工具定义、编辑策略和上下文喂法，编码成绩集体上升。
-2. [What Is a Harness?](https://earendil.com/posts/what-is-a-harness/)（589 分）试图给这个词下定义：模型之外的循环、工具、状态与权限层。
-3. 厂商集体下场：OpenAI 的 [Harness engineering](https://openai.com/index/harness-engineering/)（297 分）和 [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop/)（456 分）、Anthropic 的 Claude Code 实践、DeepSeek 的 [Harness developer preview](https://deepseek.com/harness/en/)（747 分）。**模型厂自建 harness，意味着「harness 是模型的一部分」这个认知被官方承认了。**
+1. [Improving 15 LLMs at Coding in One Afternoon. Only the Harness Changed（中译）](sources/the-harness-problem.zh.md)（832 分）——**这是整份材料里最值得先读的一篇**。它把「模型能力」和「harness 质量」这两个长期混在一起的变量拆开了：同一批模型，只改工具定义、编辑策略和上下文喂法，编码成绩集体上升。
+2. [What Is a Harness?（中译）](sources/what-is-a-harness.zh.md)（589 分）试图给这个词下定义：模型之外的循环、工具、状态与权限层。
+3. 厂商集体下场：OpenAI 的 [Harness engineering（中译）](sources/openai-harness-engineering.zh.md)（297 分）和 [Unrolling the Codex agent loop（中译）](sources/unrolling-codex-agent-loop.zh.md)（456 分）、Anthropic 的 Claude Code 实践、DeepSeek 的 [Harness developer preview（中译）](sources/deepseek-harness.zh.md)（747 分）。**模型厂自建 harness，意味着「harness 是模型的一部分」这个认知被官方承认了。**
 
-与之配套的是一批「拆穿」文章：[How to code Claude Code in 200 lines](https://www.mihaileric.com/The-Emperor-Has-No-Clothes/)（816 分）说核心不过是循环 + 文件工具 + diff；[Pi](https://pi.dev)（608 分）主张极简终端 harness；[Pu.sh](https://pu.dev/) 用 400 行 shell 做对照实验；[Axe](https://github.com/jrswab/axe) 用 12MB 单二进制替代 Python 框架。
+与之配套的是一批「拆穿」文章：[How to code Claude Code in 200 lines（中译）](sources/claude-code-in-200-lines.zh.md)（816 分）说核心不过是循环 + 文件工具 + diff；[Pi（中译）](sources/pi.zh.md)（608 分）主张极简终端 harness；[Pu.sh（中译）](sources/pu-sh.zh.md) 用 400 行 shell 做对照实验；[Axe（中译）](sources/axe.zh.md) 用 12MB 单二进制替代 Python 框架。
 
 **判断（个人）**：这两条线不矛盾。框架的价值不在「帮你写循环」，而在「帮你处理循环之外的脏活」——重试、压缩、审批、回滚、多会话、可观测。2026 年好的框架都在往这个方向收缩，而不是继续加抽象层。
 
 值得一起读的还有：
 
-- [Agentic Engineering Patterns](https://simonwillison.net/guides/agentic-engineering-patterns/)（543 分）——目前最系统的模式集。
-- [Designing agentic loops](https://simonwillison.net/2025/Sep/30/designing-agentic-loops/)（284 分）——20 行 Python 讲清本质。
-- [Levels of Agentic Engineering](https://www.bassimeledath.com/blog/levels-of-agentic-engineering)（277 分）——团队自评用的成熟度分级。
-- [LLM Agents Are Simply Graph](https://zacharyhuang.substack.com/p/llm-agent-internal-as-a-graph-tutorial)（263 分）——解释 LangGraph 这类抽象为什么存在。
+- [Agentic Engineering Patterns（中译）](sources/simonwillison-agentic-engineering-patterns.zh.md)（543 分）——目前最系统的模式集。
+- [Designing agentic loops（中译）](sources/simonwillison-designing-agentic-loops.zh.md)（284 分）——20 行 Python 讲清本质。
+- [Levels of Agentic Engineering（中译）](sources/levels-of-agentic-engineering.zh.md)（277 分）——团队自评用的成熟度分级。
+- [LLM Agents Are Simply Graph（中译）](sources/llm-agents-are-simply-graph.zh.md)（263 分）——解释 LangGraph 这类抽象为什么存在。
 
 ### 1.2 产品与作品：Show HN 里真正被接受的东西
 
@@ -816,8 +816,8 @@ Harvard 的研究、Dan Luu 的测试 eval、Nadia Eghbal 的「extractive contr
 
 **第一小时（建立地图）**
 
-1. [Building Effective "Agents"](https://www.anthropic.com/research/building-effective-agents) —— 20 分钟，2024 年的定调文
-2. [Improving 15 LLMs at Coding in One Afternoon](http://blog.can.ac/2026/02/12/the-harness-problem/) —— 20 分钟，理解 harness 变量
+1. [Building Effective "Agents"（中译）](sources/anthropic-building-effective-agents.zh.md) —— 20 分钟，2024 年的定调文
+2. [Improving 15 LLMs at Coding in One Afternoon（中译）](sources/the-harness-problem.zh.md) —— 20 分钟，理解 harness 变量
 3. [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) —— 20 分钟，上下文预算
 
 **第二小时（避免踩坑）**
