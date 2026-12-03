@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { crawl } from "./crawl.js";
 import { extractDocument } from "./extract.js";
-import { countDocuments, indexDocuments, openDatabase } from "./index.js";
+import { indexDocuments, openDatabase, resetDatabase } from "./index.js";
 import { serve } from "./server.js";
 
 const MIN_NODE_MAJOR = 24;
@@ -33,12 +33,22 @@ function option(args: string[], name: string, fallback: string): string {
   return value;
 }
 
+function intOption(args: string[], name: string, fallback: number): number {
+  const raw = option(args, name, String(fallback));
+  const value = Number(raw);
+  if (!Number.isInteger(value) || value < 1) {
+    console.error(`Invalid value for ${name}: "${raw}". Use a positive integer.`);
+    process.exit(1);
+  }
+  return value;
+}
+
 async function build(args: string[]): Promise<void> {
   const url = args[0];
   if (!url) usage();
   const out = option(args, "--out", "docs2mcp.db");
-  const maxPages = Number(option(args, "--max-pages", "300"));
-  const delayMs = Number(option(args, "--delay", "1000"));
+  const maxPages = intOption(args, "--max-pages", 300);
+  const delayMs = intOption(args, "--delay", 1000);
 
   console.error(`Crawling ${url} (max ${maxPages} pages)…`);
   const pages = await crawl(url, { maxPages, delayMs });
@@ -51,6 +61,7 @@ async function build(args: string[]): Promise<void> {
     (doc) => doc.sections.length > 0
   );
   const db = openDatabase(out);
+  resetDatabase(db);
   const sections = indexDocuments(db, docs);
   db.close();
 
@@ -75,6 +86,13 @@ async function start(args: string[]): Promise<void> {
     process.exit(1);
   }
   const db = openDatabase(dbPath);
+  const stored = db.prepare("SELECT COUNT(*) AS total FROM documents").get() as
+    | { total: number }
+    | undefined;
+  if (Number(stored?.total ?? 0) === 0) {
+    console.error(`Database is empty: ${dbPath}. Run "docs2mcp build <url>" first.`);
+    process.exit(1);
+  }
   await serve(db, new StdioServerTransport());
 }
 

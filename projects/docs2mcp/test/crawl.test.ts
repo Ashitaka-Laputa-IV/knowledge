@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  isSitemapIndex,
   parseLlmsLinks,
   parseLocs,
   parseRobotsDisallow,
@@ -18,6 +19,14 @@ test("parses sitemap locations", () => {
   ]);
 });
 
+test("detects a sitemap index", () => {
+  assert.equal(
+    isSitemapIndex(`<sitemapindex><sitemap><loc>https://x/s1.xml</loc></sitemap></sitemapindex>`),
+    true
+  );
+  assert.equal(isSitemapIndex(`<urlset><url><loc>https://x/a</loc></url></urlset>`), false);
+});
+
 test("parses llms.txt markdown links", () => {
   const text = `# Docs
 - [Charges](https://docs.example.com/api/charges)
@@ -33,6 +42,21 @@ test("parses disallow rules", () => {
   assert.deepEqual(parseRobotsDisallow("User-agent: *\nDisallow: /internal\nDisallow:\n"), [
     "/internal"
   ]);
+});
+
+test("ignores rules that belong to another user agent", () => {
+  const robots = "User-agent: GPTBot\nDisallow: /\n\nUser-agent: *\nDisallow: /private\n";
+  assert.deepEqual(parseRobotsDisallow(robots), ["/private"]);
+});
+
+test("treats a start URL without a trailing slash as a subtree", () => {
+  const selected = selectUrls(
+    "https://docs.example.com/api",
+    ["https://docs.example.com/api/a", "https://docs.example.com/blog/b"],
+    [],
+    10
+  );
+  assert.deepEqual(selected, ["https://docs.example.com/api/a"]);
 });
 
 test("selection keeps same origin under the start prefix and respects robots", () => {

@@ -32,8 +32,21 @@ export function openDatabase(path: string): DatabaseSync {
   return db;
 }
 
+export function resetDatabase(db: DatabaseSync): void {
+  db.exec("BEGIN");
+  try {
+    db.exec("DELETE FROM sections_fts; DELETE FROM sections; DELETE FROM documents;");
+    db.exec("COMMIT");
+  } catch (error) {
+    db.exec("ROLLBACK");
+    throw error;
+  }
+}
+
 export function indexDocuments(db: DatabaseSync, docs: Doc[]): number {
-  const deleteFts = db.prepare("DELETE FROM sections_fts WHERE section_id = ?");
+  const deleteFtsByDoc = db.prepare(
+    "DELETE FROM sections_fts WHERE section_id IN (SELECT id FROM sections WHERE doc_id = ?)"
+  );
   const deleteSections = db.prepare("DELETE FROM sections WHERE doc_id = ?");
   const deleteDoc = db.prepare("DELETE FROM documents WHERE id = ?");
   const insertDoc = db.prepare(
@@ -50,11 +63,11 @@ export function indexDocuments(db: DatabaseSync, docs: Doc[]): number {
   db.exec("BEGIN");
   try {
     for (const doc of docs) {
-      deleteDoc.run(doc.id);
+      deleteFtsByDoc.run(doc.id);
       deleteSections.run(doc.id);
+      deleteDoc.run(doc.id);
       insertDoc.run(doc.id, doc.url, doc.title, JSON.stringify(doc.breadcrumbs));
       for (const section of doc.sections) {
-        deleteFts.run(section.id);
         insertSection.run(
           section.id,
           section.docId,
@@ -76,11 +89,4 @@ export function indexDocuments(db: DatabaseSync, docs: Doc[]): number {
   }
 
   return docs.reduce((total, doc) => total + doc.sections.length, 0);
-}
-
-export function countDocuments(db: DatabaseSync): number {
-  const row = db.prepare("SELECT COUNT(*) AS total FROM documents").get() as
-    | { total: number }
-    | undefined;
-  return Number(row?.total ?? 0);
 }

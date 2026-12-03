@@ -1,5 +1,5 @@
 import type { DatabaseSync } from "node:sqlite";
-import type { OutlineNode, SearchHit } from "./types.js";
+import { HEADING_SEPARATOR, type OutlineNode, type SearchHit } from "./types.js";
 
 interface SectionRow {
   id: string;
@@ -9,8 +9,6 @@ interface SectionRow {
   anchor: string;
   heading_path: string;
   text: string;
-  char_start: number;
-  char_end: number;
   score: number;
 }
 
@@ -38,32 +36,29 @@ function makeSnippet(text: string, query: string, width = 180): string {
 export function searchSections(db: DatabaseSync, query: string, limit = 5): SearchHit[] {
   const fts = toFtsQuery(query);
   if (!fts) return [];
-  try {
-    const rows = db
-      .prepare(
-        `SELECT s.id, s.doc_id, d.title, d.url, s.anchor, s.heading_path, s.text,
-                s.char_start, s.char_end, bm25(sections_fts) AS score
-         FROM sections_fts
-         JOIN sections s ON s.id = sections_fts.section_id
-         JOIN documents d ON d.id = s.doc_id
-         WHERE sections_fts MATCH ?
-         ORDER BY score
-         LIMIT ?`
-      )
-      .all(fts, limit) as unknown as SectionRow[];
-    return rows.map((row) => ({
-      id: row.id,
-      docId: row.doc_id,
-      title: row.title,
-      url: row.url,
-      anchor: row.anchor,
-      headingPath: row.heading_path,
-      snippet: makeSnippet(row.text, query),
-      score: Number(row.score)
-    }));
-  } catch {
-    return [];
-  }
+  const rows = db
+    .prepare(
+      `SELECT s.id, s.doc_id, d.title, d.url, s.anchor, s.heading_path, s.text,
+              bm25(sections_fts) AS score
+       FROM sections_fts
+       JOIN sections s ON s.id = sections_fts.section_id
+       JOIN documents d ON d.id = s.doc_id
+       WHERE sections_fts MATCH ?
+       ORDER BY score
+       LIMIT ?`
+    )
+    .all(fts, limit) as unknown as SectionRow[];
+  return rows.map((row) => ({
+    id: row.id,
+    docId: row.doc_id,
+    title: row.title,
+    url: row.url,
+    citation: row.anchor ? `${row.url}#${row.anchor}` : row.url,
+    anchor: row.anchor,
+    headingPath: row.heading_path,
+    snippet: makeSnippet(row.text, query),
+    score: Number(row.score)
+  }));
 }
 
 export function readSection(db: DatabaseSync, id: string) {
@@ -104,16 +99,26 @@ export function readSection(db: DatabaseSync, id: string) {
   };
 }
 
-export function listOutline(db: DatabaseSync, url: string): OutlineNode[] {
-  const doc = db.prepare("SELECT id FROM documents WHERE url = ?").get(url) as
+export function listOutline(db: DatabaseSync, url: string): OutlineNode[] | null {
+  const target = url.split("#")[0] ?? url;
+  const doc = db.prepare("SELECT id FROM documents WHERE url = ?").get(target) as
     | { id: string }
     | undefined;
-  if (!doc) return [];
+  if (!doc) return null;
   const rows = db
-    .prepare("SELECT heading_path, anchor, level FROM sections WHERE doc_id = ? ORDER BY ord")
-    .all(doc.id) as unknown as Array<{ heading_path: string; anchor: string; level: number }>;
+    .prepare(
+      "SELECT id, heading_path, anchor, level FROM sections WHERE doc_id = ? ORDER BY ord"
+    )
+    .all(doc.id) as unknown as Array<{
+    id: string;
+    heading_path: string;
+    anchor: string;
+    level: number;
+  }>;
   return rows.map((row) => ({
-    heading: row.heading_path.split(" > ").pop() ?? row.heading_path,
+    id: row.id,
+    heading: row.heading_path.split(HEADING_SEPARATOR).pop() ?? row.heading_path,
+    headingPath: row.heading_path,
     anchor: row.anchor,
     level: Number(row.level)
   }));

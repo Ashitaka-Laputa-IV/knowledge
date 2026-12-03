@@ -11,6 +11,7 @@ const doc: Doc = {
   url: "https://docs.example.com/api",
   title: "API",
   breadcrumbs: [],
+  text: "",
   sections: [
     {
       id: "a1",
@@ -59,9 +60,40 @@ test("search_docs returns a citation-bearing result", async () => {
     arguments: { query: "rate" }
   });
   const text = (result.content as Array<{ type: string; text?: string }>)[0]?.text ?? "";
-  const payload = JSON.parse(text) as { results: Array<{ id: string; anchor: string }> };
+  const payload = JSON.parse(text) as {
+    results: Array<{ id: string; anchor: string; citation: string }>;
+  };
   assert.equal(payload.results[0]?.id, "a1");
   assert.equal(payload.results[0]?.anchor, "rate");
+  assert.equal(payload.results[0]?.citation, "https://docs.example.com/api#rate");
+  await client.close();
+  await server.close();
+  db.close();
+});
+
+test("list_outline returns sections with ids for the page", async () => {
+  const { client, server, db } = await connect();
+  const result = await client.callTool({
+    name: "list_outline",
+    arguments: { url: "https://docs.example.com/api#rate" }
+  });
+  assert.notEqual(result.isError, true);
+  const text = (result.content as Array<{ type: string; text?: string }>)[0]?.text ?? "";
+  const payload = JSON.parse(text) as { sections: Array<{ id: string; heading: string }> };
+  assert.equal(payload.sections[0]?.id, "a1");
+  assert.equal(payload.sections[0]?.heading, "Rate limits");
+  await client.close();
+  await server.close();
+  db.close();
+});
+
+test("list_outline reports an unknown page as an error", async () => {
+  const { client, server, db } = await connect();
+  const result = await client.callTool({
+    name: "list_outline",
+    arguments: { url: "https://docs.example.com/missing" }
+  });
+  assert.equal(result.isError, true);
   await client.close();
   await server.close();
   db.close();

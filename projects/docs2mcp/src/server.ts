@@ -4,6 +4,18 @@ import type { Transport } from "@modelcontextprotocol/sdk/shared/transport.js";
 import { z } from "zod";
 import { listOutline, readSection, searchSections } from "./search.js";
 
+function jsonResult(value: unknown) {
+  return { content: [{ type: "text" as const, text: JSON.stringify(value, null, 2) }] };
+}
+
+function errorResult(message: string) {
+  return { isError: true, content: [{ type: "text" as const, text: message }] };
+}
+
+function messageOf(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
 export function createServer(db: DatabaseSync): McpServer {
   const server = new McpServer({ name: "docs2mcp", version: "0.1.0" });
 
@@ -12,20 +24,19 @@ export function createServer(db: DatabaseSync): McpServer {
     {
       title: "Search documentation",
       description:
-        "Search the indexed documentation. Use this first for any question about the product. Returns up to five sections with a URL and anchor for each. Always cite the returned URL in your answer. If nothing matches, say you do not know instead of guessing.",
+        "Search the indexed documentation. Use this first for any question about the product. Returns up to k sections (default 5, max 10). Each result carries a `citation` field with the page URL and section anchor: always cite that field. If nothing matches, say you do not know instead of guessing.",
       inputSchema: {
         query: z.string().describe("Natural language question or an exact API or option name"),
         k: z.number().int().min(1).max(10).optional().describe("Number of results, default 5")
       }
     },
-    async ({ query, k }) => ({
-      content: [
-        {
-          type: "text",
-          text: JSON.stringify({ results: searchSections(db, query, k ?? 5) }, null, 2)
-        }
-      ]
-    })
+    async ({ query, k }) => {
+      try {
+        return jsonResult({ results: searchSections(db, query, k ?? 5) });
+      } catch (error) {
+        return errorResult(`Search failed: ${messageOf(error)}`);
+      }
+    }
   );
 
   server.registerTool(
@@ -33,20 +44,21 @@ export function createServer(db: DatabaseSync): McpServer {
     {
       title: "Read a documentation section",
       description:
-        "Return one section as markdown plus its citation. Use it after search_docs when the snippet is not enough. The citation carries the URL, anchor and character range.",
+        "Return one section as markdown plus its citation. Use it after search_docs or list_outline when the snippet is not enough. The citation carries the URL, anchor and character range.",
       inputSchema: {
-        id: z.string().describe("Section id returned by search_docs")
+        id: z.string().describe("Section id returned by search_docs or list_outline")
       }
     },
     async ({ id }) => {
-      const section = readSection(db, id);
-      if (!section) {
-        return {
-          isError: true,
-          content: [{ type: "text", text: `No section with id "${id}". Run search_docs first.` }]
-        };
+      try {
+        const section = readSection(db, id);
+        if (!section) {
+          return errorResult(`No section with id "${id}". Run search_docs or list_outline first.`);
+        }
+        return jsonResult(section);
+      } catch (error) {
+        return errorResult(`Read failed: ${messageOf(error)}`);
       }
-      return { content: [{ type: "text", text: JSON.stringify(section, null, 2) }] };
     }
   );
 
@@ -55,19 +67,20 @@ export function createServer(db: DatabaseSync): McpServer {
     {
       title: "List a page outline",
       description:
-        "Return the heading outline for one documentation page. Use it when you need to see what a page covers before reading a section.",
+        "Return the heading outline for one indexed page, including each section id. Use it when you need to see what a page covers before reading a section; the ids let you call read_section directly. A page URL with or without a #fragment is accepted.",
       inputSchema: {
-        url: z.string().describe("Page URL exactly as returned by search_docs")
+        url: z.string().describe("Page URL as returned by search_docs")
       }
     },
-    async ({ url }) => ({
-      content: [
-        {
-          type: "text",
-          text: JSON.stringify({ url, sections: listOutline(db, url) }, null, 2)
-        }
-      ]
-    })
+    async ({ url }) => {
+      try {
+        const sections = listOutline(db, url);
+        if (!sections) return errorResult(`No indexed page with URL "${url}".`);
+        return jsonResult({ url, sections });
+      } catch (error) {
+        return errorResult(`Outline failed: ${messageOf(error)}`);
+      }
+    }
   );
 
   return server;
