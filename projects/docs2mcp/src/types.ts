@@ -1,0 +1,41 @@
+export interface Page {
+  url: string;
+  html: string;
+}
+
+export interface DocSection {
+  id: string;
+  docId: string;
+  ord: number;
+  level: number;
+  headingPath: string;
+  anchor: string;
+  text: string;
+  charStart: number;
+  charEnd: number;
+}
+
+export interface Doc {
+  id: string;
+  url: string;
+  title: string;
+  breadcrumbs: string[];
+  sections: DocSection[];
+}
+
+export interface SearchHit {
+  id: string;
+  docId: string;
+  title: string;
+  url: string;
+  anchor: string;
+  headingPath: string;
+  snippet: string;
+  score: number;
+}
+
+export interface OutlineNode {
+  heading: string;
+  anchor: string;
+  level: number;
+}
