@@ -19,6 +19,7 @@
 | OpenCode Go：套餐、Base URL、模型定价与额度 | [research/opencode-go.md](research/opencode-go.md) | 2026-12-01 |
 | Rich 的颜色输出能力（rich 15.0.0） | [research/rich-color-output.md](research/rich-color-output.md) | 2026-12-01 |
 | GitHub.io 上的简历与个人主页：模板与实例清单 | [research/github-io-resume-sites.md](research/github-io-resume-sites.md) | 2026-12-04 |
+| LangChain / LangGraph / DeepAgents 生态的 Python 项目清单 | [research/langchain-langgraph-deepagents-repos-2026.md](research/langchain-langgraph-deepagents-repos-2026.md) | 2026-12-04 |
 
 ## 约定
 
